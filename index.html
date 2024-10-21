@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+	<meta charset="utf-8">
+	<title>Guessing Game</title>
+	<style> 
+	  body {
+		text-align: center;
+		font-size: small;
+	  }
+	  .cardPiece {
+		width: 150px;
+		height: 200px;
+		border: 3px solid #222;
+		font-size: 2rem;
+		color: white;
+	  }
+	  #cards {
+		display: flex;
+		justify-content: space-evenly;
+	  }
+	  .gameButton {
+		margin: 20px auto;
+		min-width: 100px;
+		height: 50px;
+		font-size: 1.5rem;
+	  }
+	  .standBy {
+		background-color: grey;
+		border-color: darkgrey;
+	  }
+	  .active {
+		background-color: cornflowerblue;
+	  }
+	  .pick {
+		border: 3px solid orange;
+	  }
+	</style>
+  </head>
+  
+  <body>
+    
+	  <h1>Pick the winning card</h1>
+	  
+	  <h2>Result: <span id="result"></span></h2>
+	  
+	  <div id="cards">
+	    <div id="card-1" name="card" class="cardPiece"></div>
+	    <div id="card-2" name="card" class="cardPiece"></div>
+	  </div>
+	  <button id="start" class="gameButton">Start</button>
+
+
+	<script src="app.js"></script>
+  </body>
+</html>
