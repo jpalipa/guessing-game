@@ -8,16 +8,24 @@
 		text-align: center;
 		font-size: small;
 	  }
+	  #cards {
+		display: flex;
+		justify-content: space-evenly;
+	  }
+	  #setting {
+		border: 1px solid #222;
+		width: 500px;
+		margin: 20px auto;
+	  }
+	  #start {
+		margin-right: 100px;
+	  }
 	  .cardPiece {
 		width: 150px;
 		height: 200px;
 		border: 3px solid #222;
 		font-size: 2rem;
 		color: white;
-	  }
-	  #cards {
-		display: flex;
-		justify-content: space-evenly;
 	  }
 	  .gameButton {
 		margin: 20px auto;
@@ -48,7 +56,12 @@
 	    <div id="card-1" name="card" class="cardPiece"></div>
 	    <div id="card-2" name="card" class="cardPiece"></div>
 	  </div>
-	  <button id="start" class="gameButton">Start</button>
+	  
+	  <div id="setting">
+	    <button id="start" class="gameButton">Start</button>
+	    <button id="decreaseCard" class="gameButton">-</button>
+	    <button id="increaseCard" class="gameButton">+</button>
+	  </div>
 
 
 	<script src="app.js"></script>
