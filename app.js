@@ -1,124 +1,81 @@
-const win = function() { resultDisplay.innerHTML = "You WIN!"; }
-const lose = function() { resultDisplay.innerHTML = "You LOSE!"; }
-const cards = document.getElementsByName("card");
-const playBtn = document.getElementById("start");
-const scoreClear = document.getElementById("reset");
-const decreaseCard = document.getElementById("decreaseCard");
-const increaseCard = document.getElementById("increaseCard");
-const resultDisplay = document.getElementById("result");
-const scoreDisplay = document.getElementById("score");
-const minCards = 2;
-const maxCards = 5;
-let playCards = 2;
-let shinyCard;
-let score = 0;
+// guessing game code
+const displayMatch = document.getElementById("match");
+const displayMiss = document.getElementById("miss");
+const displayTries = document.getElementById("tries");
+const displayMsg = document.getElementById("message");
+const guessInput = document.getElementsByName("guess");
+const guessBtn = document.getElementById("guess-btn");
+const blocks = document.getElementsByClassName("block");
+let answer = ["Red", "Blue", "Yellow", "Green"];
+let playerGuess = [];
+let tries = 5;
 
-
-function randomNumber() {
-	let rand = Math.floor(Math.random() * cards.length);
-	return rand;
+function createAnswerKey() {
+	answer = answer.sort(function(){return 0.5 - Math.random()});
 }
 
-// prepares the game
-function gameStart() {
-	let card = randomNumber();
-	let cardNum = card + 1;
-	shinyCard = "card-" + cardNum;
-	playBtn.disabled = true;
-	scoreClear.disabled = true;
-	decreaseCard.disabled = true;
-	increaseCard.disabled = true;
-	for (let i = 0; i < cards.length; i++) {
-		cards[i].classList.remove("standBy");
-		cards[i].classList.remove("pick");
-		cards[i].classList.add("active");
-		cards[i].style.pointerEvents = "auto";
-		cards[i].onclick = userPick;
+function createOptions(answer) {
+	for (let i = 0; i < guessInput.length; i++) {
+		let choices = document.getElementById(guessInput[i].id);
+		for (let o = 0; o < answer.length; o++) {
+			let opt = document.createElement("option");
+			opt.value = answer[o];
+			opt.innerHTML = answer[o];
+			choices.appendChild(opt);
+		}
 	}
 }
 
-// compares the player guess and display result
-function gamePlay(guess) {
-	if (guess == shinyCard) {
-		let result = win;
-		result();
-		score++;
-	} else {
-		let result = lose;
-		result();
+function enterGuess() {
+	playerGuess = [];
+	for (let i = 0; i < guessInput.length; i++) {
+		let guessVal = guessInput[i].value;
+		playerGuess.push(guessInput[i].value);
 	}
-	playBtn.disabled = false;
-	playBtn.innerHTML = "Try Again";
-	scoreClear.disabled = false;
-	decreaseCard.disabled = false;
-	increaseCard.disabled = false;
-	for (let i = 0; i < cards.length; i++) {
-		cards[i].classList.remove("active");
-		cards[i].classList.add("standBy");
-		cards[i].style.pointerEvents = "none";
-	}
-	scoreDisplay.innerHTML = score;
+	compareArrays(answer, playerGuess);
 }
 
-function userPick(eventObj) {
-	let userChoice = eventObj.target;
-	let cardId = userChoice.id;
-	let cardName = document.getElementById(cardId);
-	cardName.classList.add("pick");
-	gamePlay(cardId);
+function compareArrays(answer, guess) {
+	let correct = 0;
+	let wrong = 0;
+	
+	for (let i = 0; i < answer.length; i++) {
+		if (guess[i] == answer[i]) {
+			correct++
+		} else {
+			wrong++;
+		}
+	}
+	tries--;
+	showResults(correct, wrong, tries);
+}
+
+function colorBlocks() {
+	for (let b = 0; b < blocks.length; b++) {
+		blocks[b].style.backgroundColor = answer[b];
+	}
+}
+
+function showResults(match, miss, tries) {
+	displayMatch.innerHTML = match;
+	displayMiss.innerHTML = miss;
+	displayTries.innerHTML = tries;
+	if (tries == 0 && match != answer.length) {
+		displayMsg.innerHTML = "You Lose";
+		guessBtn.style.pointerEvents = "none";
+		colorBlocks();
+	} else if (match == answer.length) {
+		displayMsg.innerHTML = "You Win";
+		guessBtn.style.pointerEvents = "none";
+		colorBlocks();
+	}
 }
 
 function init() {
-	for (let i = 0; i < cards.length; i++) {
-		cards[i].style.pointerEvents = "none";
-		cards[i].classList.add("standBy");
-		cards[i].innerHTML = i + 1;
-	}
-	playBtn.onclick = gameStart;
-	scoreClear.onclick = scoreReset;
-	increaseCard.onclick = createNewCard;
-	decreaseCard.onclick = removeCard;
+	createOptions(answer);
+	createAnswerKey();
+	guessBtn.onclick = enterGuess;
+	displayTries.innerHTML = tries;
 }
 
-//adds a new card to the board
-function createNewCard() {
-	let cardList = document.getElementById("cards");
-	let newCard = document.createElement("div");
-	let cardId = "card-" + (cards.length + 1);
-	if (playCards < maxCards) {
-		newCard.setAttribute("id", cardId);
-		newCard.setAttribute("name", "card");
-		newCard.setAttribute("class", "cardPiece");
-		newCard.classList.add("standBy");
-		newCard.innerHTML = cards.length + 1;
-		cardList.appendChild(newCard);
-		playCards++;
-	}
-	scoreReset();
-	
-}
-
-//removes the last added card
-function removeCard() {
-	let cardList = document.getElementById("cards");
-	if (playCards > minCards) {
-		cardList.removeChild(cardList.lastElementChild);
-		playCards--;
-	}
-	scoreReset();
-}
-
-//changes current score to zero
-function scoreReset() {
-	score = 0;
-	scoreDisplay.innerHTML = score;
-	resultDisplay.innerHTML = "";
-	for (let i = 0; i < cards.length; i++) {
-		cards[i].classList.remove("active");
-		cards[i].classList.remove("pick");
-		cards[i].classList.add("standBy");
-		cards[i].style.pointerEvents = "none";
-	}
-}
-
-window.onload = init;
+window.onload = init();

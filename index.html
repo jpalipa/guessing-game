@@ -1,74 +1,64 @@
 <!DOCTYPE html>
 <html>
   <head>
-	<meta charset="utf-8">
+    <meta charset="utf-8">
 	<title>Guessing Game</title>
-	<style> 
-	  body {
-		text-align: center;
-		font-size: small;
+	<style>
+	  p, input {
+		font-size: 20px;
 	  }
-	  #cards {
+	  select {
+		margin: 0px 15px;
+	  }
+	  #answer {
+		width: 600px;
 		display: flex;
 		justify-content: space-evenly;
-		margin-top: 50px;
-		margin-bottom: 100px;
+		align-items:center;
 	  }
-	  #setting {
-		border: 1px solid #222;
-		width: 600px;
-		margin: 20px auto;
-	  }
-	  #reset {
-		margin-right: 100px;
-	  }
-	  .cardPiece {
-		width: 150px;
-		height: 200px;
-		border: 3px solid #222;
-		font-size: 2rem;
-		color: white;
-	  }
-	  .gameButton {
-		margin: 20px auto;
-		min-width: 100px;
-		height: 50px;
-		font-size: 1.5rem;
-	  }
-	  .standBy {
+	  .block {
+		border: 2px solid black;
+		width: 100px;
+		height: 100px;
+		margin: 20px;
 		background-color: grey;
-		border-color: darkgrey;
-	  }
-	  .active {
-		background-color: cornflowerblue;
-	  }
-	  .pick {
-		border: 3px solid purple;
-		background-color: orange;
 	  }
 	</style>
   </head>
   
   <body>
-  
-	  <h1>Find the winning card</h1>
-	  
-	  <h2>Result: <span id="result"></span></h2>
-	  <h2>Score: <span id="score">0</span></h2>
-	  
-	  <div id="cards">
-	    <div id="card-1" name="card" class="cardPiece"></div>
-	    <div id="card-2" name="card" class="cardPiece"></div>
-	  </div>
-	  
-	  <div id="setting">
-	    <button id="start" class="gameButton">Play</button>	
-	    <button id="reset" class="gameButton">Reset</button>	
-	    <button id="decreaseCard" class="gameButton">-</button>
-	    <button id="increaseCard" class="gameButton">+</button>
-	  </div>
-	  
+    <h1>Guessing Game</h1>
+	
+	<div id="answer">
+	  <div id="block-1"class="block"></div>
+	  <div id="block-2"class="block"></div>
+	  <div id="block-3"class="block"></div>
+	  <div id="block-4"class="block"></div>
+	</div>
+	
+	<p>
+	  Matches: <span id="match">0</span> <br>
+	  Misses: <span id="miss">0</span> <br>
+	  Remaining tries: <span id="tries">0</span>
+	</p>
+	
+	<form>
+	  <p>
+		<label for="guess">Guess: </label>
+		<select id="guess-1" name="guess"></select>
+		<select id="guess-2" name="guess"></select>
+		<select id="guess-3" name="guess"></select>
+		<select id="guess-4" name="guess"></select>
+	  </p>
+	    <input type="button" id="guess-btn" value="Guess">
+	</form>
+	
+	<h3 id="message"></h3>
+	
+	
 	<script src="app.js"></script>
 	
   </body>
+
+
 </html>
